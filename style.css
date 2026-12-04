@@ -207,3 +207,4 @@ footer.site .addr a:hover{border-bottom-color:var(--red-2)}
 
 .nw{white-space:nowrap}
 p{text-wrap:balance}
+.srnote,.shopnote,.findland,.qsrc,.fbline,.peoplewrap p,.faq details p{text-wrap:balance}
