@@ -85,30 +85,24 @@ function serveStatic(req, res) {
   const qs = sp(req);
   if (qs.get("utm_content") || [...qs.keys()].some(k => k.startsWith("utm_"))) console.log(clickLog(req, qs));
   let file = path.join(PUB, urlPath);
+  let is404 = false;
+  if (urlPath === "/404") is404 = true;
   if (urlPath.endsWith("/")) file = path.join(PUB, urlPath.slice(0, -1) + ".html");
   else if (!path.extname(file)) file = file + ".html";
   if (!file.startsWith(PUB)) { res.writeHead(403); return res.end("forbidden"); }
   fs.readFile(file, (err, data) => {
     if (err) {
-      if (urlPath === "/") file = path.join(PUB, "404.html");
-      else {
-        const clean = (req.url || "/").split("?")[0];
-        const back = encodeURIComponent(clean.length > 200 ? "/" : clean);
-        res.writeHead(302, { Location: `/404?r=${back}` }); return res.end();
-      }
+      file = path.join(PUB, "404.html");
+      is404 = true;
     }
     fs.stat(file, (stErr, st) => {
-      if (stErr || !st.isFile()) {
-        const clean = (req.url || "/").split("?")[0];
-        const back = encodeURIComponent(clean.length > 200 ? "/" : clean);
-        res.writeHead(302, { Location: `/404?r=${back}` }); return res.end();
-      }
+      if (stErr || !st.isFile()) { res.writeHead(404, { "Content-Type": "text/plain" }); return res.end("not found"); }
       const etag = `"${st.mtimeMs.toString(16)}-${st.size.toString(16)}"`;
       const mime = path.extname(file) === ".html" ? "text/html; charset=utf-8" : (ASSETS[path.extname(file)] || "application/octet-stream");
       const headers = { "Content-Type": mime, "Cache-Control": "no-cache", "X-Robots-Tag": "noindex, nofollow", "Content-Length": st.size };
       const inm = req.headers["if-none-match"];
       if (inm && inm === etag) { res.writeHead(304, { "Cache-Control": "no-cache", "X-Robots-Tag": "noindex, nofollow" }); return res.end(); }
-      res.writeHead(200, headers);
+      res.writeHead(is404 ? 404 : 200, headers);
       fs.createReadStream(file).pipe(res);
     });
   });
