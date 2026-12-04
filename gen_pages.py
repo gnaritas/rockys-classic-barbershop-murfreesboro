@@ -17,6 +17,7 @@ ORIGIN = f"https://{SLUG}-demo.up.railway.app"
 NAME = "Rocky's Classic Barbershop"
 TEL = "+161****8473"
 PHONE = "(615) 900-8473"
+PNW = f'<span class="nw">{PHONE}</span>'
 ADDR_SHORT = "2962 S. Rutherford Blvd, Suite E"
 ADDR_LINES = "2962 S. Rutherford Blvd, Suite E<br>Murfreesboro, TN 37130"
 ADDR_ONE = "2962 S. Rutherford Blvd, Suite E, Murfreesboro, TN 37130"
@@ -161,7 +162,6 @@ FOOTER = f"""<footer class="site">
   <div class="wrap">
     <div class="footgrid">
       <div class="footbrand">
-        {POLE}
         <div class="fbname">Rocky's Classic Barbershop</div>
         <p class="fbline">Old-school barbering — Murfreesboro, Tennessee.</p>
       </div>
@@ -179,7 +179,7 @@ FOOTER = f"""<footer class="site">
       </nav>
     </div>
     <div class="footline">
-      <p><a href="/privacy">Privacy</a> · Rocky's Classic Barbershop · 2962 S. Rutherford Blvd Ste. E, Murfreesboro, TN 37130</p>
+      <p><a href="/privacy">Privacy</a> · Rocky's Classic Barbershop · 2962 S. Rutherford Blvd Suite E, Murfreesboro, TN 37130</p>
       <p class="fine">© 2026 Rocky's Classic Barbershop</p>
     </div>
   </div>
@@ -193,8 +193,8 @@ def faq_html(items):
 
 def hourrows():
     rows = [
-        ("Monday", "10 a.m. – 7 p.m."), ("Tuesday", "10 a.m. – 7 p.m."), ("Wednesday", "10 a.m. – 7 p.m."),
-        ("Thursday", "10 a.m. – 7 p.m."), ("Friday", "10 a.m. – 7 p.m."), ("Saturday", "10 a.m. – 7 p.m."),
+        ("Monday", "10 a.m.–7 p.m."), ("Tuesday", "10 a.m.–7 p.m."), ("Wednesday", "10 a.m.–7 p.m."),
+        ("Thursday", "10 a.m.–7 p.m."), ("Friday", "10 a.m.–7 p.m."), ("Saturday", "10 a.m.–7 p.m."),
         ("Sunday", "Closed"),
     ]
     return '<div class="hourrows">\n' + "\n".join(
@@ -229,7 +229,7 @@ index_body = f"""{header("home")}
       <aside class="shopcard">
         <div class="shopstamp" aria-hidden="true"></div>
         <div class="shopcardhead">Hours &amp; address</div>
-        <div class="shoprow"><strong>Monday – Saturday</strong><span>10 a.m. – 7 p.m.</span></div>
+        <div class="shoprow"><strong>Monday–Saturday</strong><span>10 a.m.–7 p.m.</span></div>
         <div class="shoprow"><strong>Sunday</strong><span>Closed</span></div>
         <hr class="shoprule">
         <p class="shopaddr"><a href="{MAP_SEARCH}">{ADDR_SHORT}<br>Murfreesboro, TN 37130</a></p>
@@ -265,7 +265,7 @@ index_body = f"""{header("home")}
       </article>
       <article class="svc">
         <h3><a href="/visit">Walk-ins &amp; appointments</a></h3>
-        <p>Come by or call {PHONE} — the shop takes both, every day but Sunday.</p>
+        <p>Come by or call {PNW} — the shop takes both, every day but Sunday.</p>
         <a class="svclink" href="/visit">Hours &amp; directions</a>
       </article>
     </div>
@@ -347,9 +347,9 @@ services_body = f"""{header("services")}
 <main id="main">
 <section class="pagehero">
   <div class="wrap">
-    <div class="crumb">{crumb([("Home", "/"), ("Services", "")])}</div>
+    <div class="crumb">{crumb([("Services", "")])}</div>
     <h1>What the chair does.</h1>
-    <p class="lede">Two services, done with old-school care: great haircuts for men, and hot towel straight-razor shaves. Everything runs 10 a.m.–7 p.m. every day but Sunday — walk in, or call {PHONE} ahead.</p>
+    <p class="lede">Two services, done with old-school care: great haircuts for men, and hot towel straight-razor shaves. Everything runs 10 a.m.–7 p.m. every day but Sunday — walk in, or call {PNW} ahead.</p>
   </div>
 </section>
 
@@ -376,7 +376,7 @@ services_body = f"""{header("services")}
       <div>
         <div class="kicker">No appointment needed</div>
         <h2>Walk in or call ahead.</h2>
-        <p class="sub">The shop takes walk-ins every day, and holds appointments whenever you call {PHONE} first. Pricing for cuts and shaves? Call the shop for current rates.</p>
+        <p class="sub">The shop takes walk-ins every day, and holds appointments whenever you call {PNW} first. Pricing for cuts and shaves? Call the shop for current rates.</p>
         <div class="ctarow" style="margin-top:22px">
           <a class="btn red" href="tel:{TEL}">Call {PHONE}</a>
           <a class="btn ghost" href="/visit">Hours &amp; directions</a>
@@ -391,7 +391,7 @@ services_body = f"""{header("services")}
 
 </main>
 {ld(
-    breadcrumb([("Home", "/"), ("Services", "/services")]),
+    breadcrumb([("Services", "/services")]),
     service("Men's haircuts", "Haircut"),
     service("Hot towel straight-razor shave", "Shave"),
 )}
@@ -410,7 +410,7 @@ haircuts_body = f"""{header("haircuts")}
 <main id="main">
 <section class="pagehero">
   <div class="wrap">
-    <div class="crumb">{crumb([("Home", "/"), ("Services", "/services"), ("Haircuts", "")])}</div>
+    <div class="crumb">{crumb([("Services", "/services"), ("Haircuts", "")])}</div>
     <h1>Great haircuts, the old-school way.</h1>
     <p class="lede">Rocky's Classic cuts hair for men. All around great service and great haircuts is not a slogan here — it is the founding promise, from the shop's opening announcement.</p>
   </div>
@@ -436,7 +436,7 @@ haircuts_body = f"""{header("haircuts")}
     <div class="ctaband">
       <div class="kicker">Also at the chair</div>
       <h2>Hot towel straight-razor shaves.</h2>
-      <p class="sub">The second half of what this shop was built for — see the shave page, or call {PHONE} to hold a chair.</p>
+      <p class="sub">The second half of what this shop was built for — see the shave page, or call {PNW} to hold a chair.</p>
       <div class="ctarow" style="margin-top:22px">
         <a class="btn fill" href="/hot-towel-shaves-murfreesboro">Shave details</a>
         <a class="btn ghost" href="tel:{TEL}">Call {PHONE}</a>
@@ -447,7 +447,7 @@ haircuts_body = f"""{header("haircuts")}
 
 </main>
 {ld(
-    breadcrumb([("Home", "/"), ("Services", "/services"), ("Haircuts", "/haircuts-murfreesboro")]),
+    breadcrumb([("Services", "/services"), ("Haircuts", "/haircuts-murfreesboro")]),
     service("Men's haircuts", "Haircut"),
 )}
 {FOOTER}"""
@@ -465,7 +465,7 @@ shaves_body = f"""{header("shaves")}
 <main id="main">
 <section class="pagehero">
   <div class="wrap">
-    <div class="crumb">{crumb([("Home", "/"), ("Services", "/services"), ("Hot towel shaves", "")])}</div>
+    <div class="crumb">{crumb([("Services", "/services"), ("Hot towel shaves", "")])}</div>
     <h1>Hot towels. Straight razor. The classic shave.</h1>
     <p class="lede">This is the shave the shop was opened to bring back to Murfreesboro — the old-school experience, start to finish.</p>
   </div>
@@ -488,7 +488,7 @@ shaves_body = f"""{header("shaves")}
     <div class="ctaband">
       <div class="kicker">Also at the chair</div>
       <h2>Great haircuts for men.</h2>
-      <p class="sub">The other half of the shop — walk in any day but Sunday, or call {PHONE} to hold a chair.</p>
+      <p class="sub">The other half of the shop — walk in any day but Sunday, or call {PNW} to hold a chair.</p>
       <div class="ctarow" style="margin-top:22px">
         <a class="btn fill" href="/haircuts-murfreesboro">Haircut details</a>
         <a class="btn ghost" href="tel:{TEL}">Call {PHONE}</a>
@@ -499,7 +499,7 @@ shaves_body = f"""{header("shaves")}
 
 </main>
 {ld(
-    breadcrumb([("Home", "/"), ("Services", "/services"), ("Hot towel shaves", "/hot-towel-shaves-murfreesboro")]),
+    breadcrumb([("Services", "/services"), ("Hot towel shaves", "/hot-towel-shaves-murfreesboro")]),
     service("Hot towel straight-razor shave", "Shave"),
 )}
 {FOOTER}"""
@@ -523,9 +523,9 @@ visit_body = f"""{header("visit")}
 <main id="main">
 <section class="pagehero">
   <div class="wrap">
-    <div class="crumb">{crumb([("Home", "/"), ("Hours & directions", "")])}</div>
+    <div class="crumb">{crumb([("Hours & directions", "")])}</div>
     <h1>Hours &amp; directions.</h1>
-    <p class="lede">Open every day but Sunday — call {PHONE} or simply walk in. Just steps from Nacho's Mexican Restaurant on South Rutherford Boulevard.</p>
+    <p class="lede">Open every day but Sunday — call {PNW} or simply walk in. Just steps from Nacho's Mexican Restaurant on South Rutherford Boulevard.</p>
   </div>
 </section>
 
@@ -576,7 +576,7 @@ visit_body = f"""{header("visit")}
 </section>
 
 </main>
-{ld(breadcrumb([("Home", "/"), ("Hours & directions", "/visit")]), faq(VISIT_FAQ))}
+{ld(breadcrumb([("Hours & directions", "/visit")]), faq(VISIT_FAQ))}
 {FOOTER}"""
 
 PAGES["visit.html"] = head(
@@ -597,7 +597,7 @@ contact_body = f"""{header("contact")}
 <main id="main">
 <section class="pagehero">
   <div class="wrap">
-    <div class="crumb">{crumb([("Home", "/"), ("Contact", "")])}</div>
+    <div class="crumb">{crumb([("Contact", "")])}</div>
     <h1>Talk to the shop.</h1>
     <p class="lede">Call, send a note, or come by — open every day but Sunday, 10 a.m.–7 p.m.</p>
   </div>
@@ -637,7 +637,7 @@ contact_body = f"""{header("contact")}
 </section>
 
 </main>
-{ld(breadcrumb([("Home", "/"), ("Contact", "/contact")]), faq(CONTACT_FAQ))}
+{ld(breadcrumb([("Contact", "/contact")]), faq(CONTACT_FAQ))}
 {FOOTER}"""
 
 PAGES["contact.html"] = head(
@@ -653,7 +653,7 @@ privacy_body = f"""{header("contact")}
 <main id="main">
 <section class="pagehero">
   <div class="wrap">
-    <div class="crumb">{crumb([("Home", "/"), ("Privacy", "")])}</div>
+    <div class="crumb">{crumb([("Privacy", "")])}</div>
     <h1>Your information on this site.</h1>
     <p class="lede">Plain answers, no fine print.</p>
   </div>
@@ -678,7 +678,7 @@ privacy_body = f"""{header("contact")}
 </section>
 
 </main>
-{ld(breadcrumb([("Home", "/"), ("Privacy", "/privacy")]))}
+{ld(breadcrumb([("Privacy", "/privacy")]))}
 {FOOTER}"""
 
 PAGES["privacy.html"] = head(
@@ -718,7 +718,7 @@ notfound_body = f"""{header("contact")}
 <section class="pagehero">
   <div class="wrap">
     <h1>That page checked out early.</h1>
-    <p class="lede">The page you asked for isn't here. The chair isn't going anywhere — try the home page or the services list, or call {PHONE}.</p>
+    <p class="lede">The page you asked for isn't here. The chair isn't going anywhere — try the home page or the services list, or call {PNW}.</p>
     <div class="ctarow" style="margin-top:24px">
       <a class="btn red" href="/">Back to the home page</a>
       <a class="btn ghost" href="/services">Services</a>

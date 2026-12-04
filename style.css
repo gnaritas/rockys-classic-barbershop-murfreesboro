@@ -204,3 +204,6 @@ footer.site .addr a:hover{border-bottom-color:var(--red-2)}
   .navrow{gap:12px}
   .site-nav{gap:2px 16px}
 }
+
+.nw{white-space:nowrap}
+p{text-wrap:balance}
