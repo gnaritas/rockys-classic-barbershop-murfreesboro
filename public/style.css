@@ -43,8 +43,8 @@ header.site{background:var(--ink-2);color:var(--bone);border-bottom:1px solid rg
 .btn.red:hover{background:var(--red-2)}
 .btn.ghost{border:1.5px solid rgba(245,240,230,.55);color:var(--bone);background:transparent}
 .btn.ghost:hover{border-color:var(--bone)}
-.band.light .btn.ghost,.band.paper .btn.ghost,.band.darker .btn.ghost,.utilwrap .btn.ghost{border-color:var(--soft);color:var(--text)}
-.band.light .btn.ghost:hover,.band.paper .btn.ghost:hover,.band.darker .btn.ghost:hover{border-color:var(--red);color:var(--red)}
+.band.light .btn.ghost,.band.paper .btn.ghost,.band.darker .btn.ghost,.utilwrap .btn.ghost,.pagehero .btn.ghost{border-color:var(--soft);color:var(--text)}
+.band.light .btn.ghost:hover,.band.paper .btn.ghost:hover,.band.darker .btn.ghost:hover,.pagehero .btn.ghost:hover{border-color:var(--red);color:var(--red)}
 .btn.chip{padding:9px 18px;font-size:13.5px;background:var(--red);color:var(--bone)}
 .btn.chip:hover{background:var(--red-2)}
 
