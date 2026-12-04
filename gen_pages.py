@@ -748,6 +748,9 @@ for fname, content in PAGES.items():
     with open(os.path.join(PUB, fname), "w", encoding="utf-8") as f:
         f.write(content)
     print("wrote", fname, len(content))
+import shutil
+if os.path.exists(os.path.join(ROOT, "style.css")) and not os.path.exists(os.path.join(PUB, "style.css")):
+    shutil.copy(os.path.join(ROOT, "style.css"), os.path.join(PUB, "style.css"))
 with open(os.path.join(PUB, "sitemap.xml"), "w", encoding="utf-8") as f:
     f.write(sitemap)
 print("wrote sitemap.xml")
