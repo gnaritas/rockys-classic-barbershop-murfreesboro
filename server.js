@@ -17,6 +17,7 @@ const RELAY_TO = process.env.BREVO_RELAY_TO || "";
 const ASSETS = {
   ".html": "text/html; charset=utf-8", ".css": "text/css; charset=utf-8",
   ".svg": "image/svg+xml", ".png": "image/png", ".gif": "image/gif",
+  ".jpg": "image/jpeg", ".jpeg": "image/jpeg",
   ".xml": "application/xml", ".txt": "text/plain; charset=utf-8", ".ico": "image/x-icon",
 };
 function esc(s) { return String(s || "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
@@ -87,7 +88,10 @@ function serveStatic(req, res) {
   let file = path.join(PUB, urlPath);
   let is404 = false;
   if (urlPath === "/404") is404 = true;
-  if (urlPath.endsWith("/")) file = path.join(PUB, urlPath.slice(0, -1) + ".html");
+  // "/" with any query string (utm clicks, gclid…) must resolve to index.html —
+  // the ivy-lineage endsWith branch produced PUB/.html → 404 body on /?utm_content=… (t_0f511cdc 2026-12-04)
+  if (urlPath === "/") file = path.join(PUB, "index.html");
+  else if (urlPath.endsWith("/")) file = path.join(PUB, urlPath.slice(0, -1) + ".html");
   else if (!path.extname(file)) file = file + ".html";
   if (!file.startsWith(PUB)) { res.writeHead(403); return res.end("forbidden"); }
   fs.readFile(file, (err, data) => {
