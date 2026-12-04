@@ -1,0 +1,55 @@
+{
+ "slug": "rockys-classic-barbershop-murfreesboro",
+ "biz": "Rocky's Classic Barbershop",
+ "matched_name": "Rocky\u2019s Classic Barbershop",
+ "matched_addr": "2962 S Rutherford Blvd E, Murfreesboro, TN 37130",
+ "fid": "0x8863f968d1dbc54d:0x341201f725b3c141",
+ "source": "google-maps-listing",
+ "harvested": "2026-12-03T19:01:12-0800",
+ "count": 6,
+ "photos": [
+  {
+   "file": "photo-1.jpg",
+   "bytes": 131088,
+   "w": 900,
+   "h": 675,
+   "sha256": "f13352cbe394f454"
+  },
+  {
+   "file": "photo-2.jpg",
+   "bytes": 108034,
+   "w": 900,
+   "h": 675,
+   "sha256": "747f8a92c7fb8549"
+  },
+  {
+   "file": "photo-3.jpg",
+   "bytes": 118799,
+   "w": 900,
+   "h": 675,
+   "sha256": "bc1fad0bec763f27"
+  },
+  {
+   "file": "photo-4.jpg",
+   "bytes": 126789,
+   "w": 900,
+   "h": 675,
+   "sha256": "b61d94957f509346"
+  },
+  {
+   "file": "photo-5.jpg",
+   "bytes": 138009,
+   "w": 900,
+   "h": 675,
+   "sha256": "912c42610c34f1a0"
+  },
+  {
+   "file": "photo-6.jpg",
+   "bytes": 84084,
+   "w": 900,
+   "h": 675,
+   "sha256": "2ea58ece30f0bc5d"
+  }
+ ],
+ "photos_available_on_listing": 6
+}
