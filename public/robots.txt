@@ -1,0 +1,5 @@
+User-agent: Any
+Allow: /
+Clean-param: ref /
+Sitemap: https://rockys-classic-barbershop-murfreesboro-demo.up.railway.app/sitemap.xml
+Host: rockys-classic-barbershop-murfreesboro-demo.up.railway.app

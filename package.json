@@ -1,0 +1,1 @@
+{"name": "rockys-classic-barbershop-murfreesboro", "version": "1.0.0", "private": true, "scripts": {"start": "node server.js"}, "dependencies": {"railway": "^3.20.3"}}
